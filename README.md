@@ -22,3 +22,10 @@ Geschrieben in AutoHotkey v2 für Windows.
 Apache License 2.0, siehe `LICENSE` und `NOTICE`.
 
 Copyright 2026 DFP (https://github.com/DFlorianP)
+
+## Code signing policy
+
+Free code signing provided by SignPath.io, certificate by SignPath Foundation.
+
+- Author and reviewer: DFP (https://github.com/DFlorianP)
+- Approver: DFP (https://github.com/DFlorianP)

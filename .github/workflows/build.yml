@@ -1,0 +1,24 @@
+name: Build
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: AutoHotkey laden
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://www.autohotkey.com/download/ahk-v2.zip -OutFile ahk.zip
+          Expand-Archive ahk.zip ahk
+          Invoke-WebRequest https://github.com/AutoHotkey/Ahk2Exe/releases/download/Ahk2Exe1.1.37.02a2/Ahk2Exe1.1.37.02a2.zip -OutFile ahk2exe.zip
+          Expand-Archive ahk2exe.zip ahk2exe
+      - name: EXE bauen
+        shell: pwsh
+        run: .\ahk2exe\Ahk2Exe.exe /in LiveDock.ahk /out LiveDock.exe /icon lib\favicon.ico /base ahk\AutoHotkey64.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LiveDock
+          path: LiveDock.exe
