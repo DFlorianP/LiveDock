@@ -11,7 +11,7 @@ jobs:
       - name: AutoHotkey laden
         shell: pwsh
         run: |
-          Invoke-WebRequest https://www.autohotkey.com/download/ahk-v2.zip -OutFile ahk.zip
+          Invoke-WebRequest https://github.com/AutoHotkey/AutoHotkey/releases/download/v2.0.34/AutoHotkey_2.0.34.zip -OutFile ahk.zip
           Expand-Archive ahk.zip ahk
           Invoke-WebRequest https://github.com/AutoHotkey/Ahk2Exe/releases/download/Ahk2Exe1.1.37.02a2/Ahk2Exe1.1.37.02a2.zip -OutFile ahk2exe.zip
           Expand-Archive ahk2exe.zip ahk2exe
