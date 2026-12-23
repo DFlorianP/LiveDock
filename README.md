@@ -29,3 +29,4 @@ Free code signing provided by SignPath.io, certificate by SignPath Foundation.
 
 - Author and reviewer: DFP (https://github.com/DFlorianP)
 - Approver: DFP (https://github.com/DFlorianP)
+- Privacy policy: [PRIVACY.md](PRIVACY.md)
