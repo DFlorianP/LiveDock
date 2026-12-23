@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LiveDock Handbuch</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEA0lEQVR4XsVXzW4jRRD+qnvG9thOQmKUrMBZBLsglgsHBAeeAS5IXPY5WAnxAiDBjTNPgMQbcEXi57gsKBD+Ngthd70Tj+2MxzPThap77MT2OLa1EfnksTweu+urqq+qqwmAAmDa7fYOoD4goveZ+cXie8LlgMUGEf3OzF8C5rOjo6MnYsMauHbthVuex18ppV+VXzLLu3wwl2O+ABHZyxjzc5bRe8fHf/5E4jmz+k5rfSPP0xTZ0AM5z8kL5H1CwpinJsRElGmt/Tw3h0TmLQ9Qd6zxbJQqv+7rvTcK53PknbuAyYGCeb3eeNqIUJIM/TzPU7FpDO54DNxmiTlnXvDmR/BfehdIe0BlA8ndLxD/8CngN/BsaxfNRhN5LoTKeSili4gVKZyBUgq9XoRHj449scnMtz0C9pkNka5BPXMTnPaB9BREPtT2KwApKCL4voeguYl6c8umYo6DUuh2/kUyjK2hMsj/KpWq6IDEZyLa986SzEA+sgbdRe6+gDE5qrUGtlq7yNMM5PQ7ASmFQRRaAi5E5VGYCNyBhMC5VWb8mronsOgiy5DnGcjME5hZfCVME7gQbL3Unmedk3Ka4q6LqK2JlQhIMJXycdrvIk1HYNFASbSyZGjz7x7NK3XcB85jKQFZTAzG8QCe56Hf69o2MZ9htlUgRspTIaJTOD3t2+djB5YSkKYooe90HiIMH9tFFsEZLhefBQOGGVpLuTosJVC0TmxutbDd2rPVUN4InIfTwj2HwpHw8T/oRyHI9gxeTmAcrueuv4zN7V0wuT/Og2DSoa2U0kbFgNIaQb2Jgx+/n6yxNAICyW0+irF9423svf4OsuHApmUCZii/isOvP0f04B60H4BLNjJlozddQSsRGCdQjPi1TRBUKQFSbjknsPIqmMViRf1PWCMCkuME6TAqT0Eu/SFzYpe9bTxTnNdhyXcrERDl60qA8PAbPPnt2wtFWKk1i+ifldq4BEWEiAfr9QFbhsz4+69fEA+iSynDormsXobSXqNuB/1eeImNyJXy0hSMW3GrtYuNjS23Ey5pxeVwjSqKThCGnfVbcRA0ENQb8KvBws0o7kfIsnR+oyog6azXmzg5kYHYYWkEbF3LTG1SOw3t7D3vBpKS7fjBHwcYjZJiNFtpIFmNgIMMJOZsIJklwMqJa01MR2B2gal7GUj02UBSMpLNkloFQkBok33pijuM2IvdfQHZD5LhAN3Ow4VDaZaOZ8jFkZghyTKW31ek9k0Ww5z8SnrnluPk12DCA0tG+kCaZlZk/W544Viu9dineUg5i0ZkHpfPxpj71G5f/1gp/eHkYNJ6zTWukoNJtVpbJaoXIkmGYlgOJr4x5pMrP5pd/eH0qo/n/wEixicM+bJx3gAAAABJRU5ErkJggg==">
+<style>
+:root{--bg:#f4f5f8;--card:#fff;--text:#1b1b1f;--muted:#5f6470;--accent:#2a6fdb;--edge:#cdd1d9;--code:#e8ebf1;--sk-dock:#f2f3f6;--sk-area:#e8ebf1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141416;--card:#1c1c1e;--text:#e8e8ea;--muted:#9a9aa2;--accent:#6ea2f5;--edge:#3a3a40;--code:#2a2a2e;--sk-dock:#202024;--sk-area:#141416}}
+:root[data-theme="dark"]{--bg:#141416;--card:#1c1c1e;--text:#e8e8ea;--muted:#9a9aa2;--accent:#6ea2f5;--edge:#3a3a40;--code:#2a2a2e;--sk-dock:#202024;--sk-area:#141416}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+header.top{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--edge)}
+.bar{display:flex;align-items:center;gap:12px;padding:8px 16px;max-width:1000px;margin:0 auto}
+.bar img{width:28px;height:28px}.bar b{white-space:nowrap}
+.theme{margin-left:auto;display:flex;border:1px solid var(--edge);border-radius:8px;overflow:hidden}
+.theme button{background:none;color:var(--text);border:0;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer}
+.theme button[aria-pressed="true"]{background:var(--accent);color:#fff}
+nav{display:flex;gap:4px;overflow-x:auto;padding:0 16px 8px;max-width:1000px;margin:0 auto}
+nav a{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:4px 6px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:11px}
+nav a:hover{background:var(--code);color:var(--accent)}
+main{max-width:1000px;margin:0 auto;padding:16px}
+section{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:8px 20px 12px;margin:16px 0}
+h1{margin:16px 0 4px}h2{display:flex;align-items:center;gap:8px;font-size:21px;margin:14px 0 8px}h3{font-size:16px;margin:16px 0 4px}
+.i{flex:none;color:var(--accent)}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}
+th,td{border:1px solid var(--edge);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--code)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}
+a{color:var(--accent)}.note{border-left:3px solid var(--accent);padding:4px 12px;color:var(--muted)}
+.up{text-align:right;font-size:13px;margin:4px 0 0}
+.sk{width:100%;max-width:420px;height:auto;display:block;margin:10px 0}
+.skbg{fill:var(--sk-area);stroke:var(--edge)}.skdock{fill:var(--sk-dock);stroke:var(--edge)}
+.skcard{fill:var(--card);stroke:var(--edge)}.skact{stroke:var(--accent);stroke-width:2}
+.skattn{stroke:#e08a00;stroke-width:2}.skbtn{fill:var(--muted)}.skarea{fill:var(--sk-area)}.skacc{fill:var(--accent)}.skt{fill:var(--text);font:13px "Segoe UI",sans-serif}.skt.s{font-size:11px}.skt.b{font-weight:600}
+footer{max-width:1000px;margin:0 auto;padding:8px 16px 40px;color:var(--muted);font-size:13px}
+@media (max-width:600px){section{padding:6px 14px 10px}table{font-size:14px}th,td{padding:5px 6px}.bar b{display:none}}
+</style></head>
+<body id="top">
+<header class="top"><div class="bar"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEA0lEQVR4XsVXzW4jRRD+qnvG9thOQmKUrMBZBLsglgsHBAeeAS5IXPY5WAnxAiDBjTNPgMQbcEXi57gsKBD+Ngthd70Tj+2MxzPThap77MT2OLa1EfnksTweu+urqq+qqwmAAmDa7fYOoD4goveZ+cXie8LlgMUGEf3OzF8C5rOjo6MnYsMauHbthVuex18ppV+VXzLLu3wwl2O+ABHZyxjzc5bRe8fHf/5E4jmz+k5rfSPP0xTZ0AM5z8kL5H1CwpinJsRElGmt/Tw3h0TmLQ9Qd6zxbJQqv+7rvTcK53PknbuAyYGCeb3eeNqIUJIM/TzPU7FpDO54DNxmiTlnXvDmR/BfehdIe0BlA8ndLxD/8CngN/BsaxfNRhN5LoTKeSili4gVKZyBUgq9XoRHj449scnMtz0C9pkNka5BPXMTnPaB9BREPtT2KwApKCL4voeguYl6c8umYo6DUuh2/kUyjK2hMsj/KpWq6IDEZyLa986SzEA+sgbdRe6+gDE5qrUGtlq7yNMM5PQ7ASmFQRRaAi5E5VGYCNyBhMC5VWb8mronsOgiy5DnGcjME5hZfCVME7gQbL3Unmedk3Ka4q6LqK2JlQhIMJXycdrvIk1HYNFASbSyZGjz7x7NK3XcB85jKQFZTAzG8QCe56Hf69o2MZ9htlUgRspTIaJTOD3t2+djB5YSkKYooe90HiIMH9tFFsEZLhefBQOGGVpLuTosJVC0TmxutbDd2rPVUN4InIfTwj2HwpHw8T/oRyHI9gxeTmAcrueuv4zN7V0wuT/Og2DSoa2U0kbFgNIaQb2Jgx+/n6yxNAICyW0+irF9423svf4OsuHApmUCZii/isOvP0f04B60H4BLNjJlozddQSsRGCdQjPi1TRBUKQFSbjknsPIqmMViRf1PWCMCkuME6TAqT0Eu/SFzYpe9bTxTnNdhyXcrERDl60qA8PAbPPnt2wtFWKk1i+ifldq4BEWEiAfr9QFbhsz4+69fEA+iSynDormsXobSXqNuB/1eeImNyJXy0hSMW3GrtYuNjS23Ey5pxeVwjSqKThCGnfVbcRA0ENQb8KvBws0o7kfIsnR+oyog6azXmzg5kYHYYWkEbF3LTG1SOw3t7D3vBpKS7fjBHwcYjZJiNFtpIFmNgIMMJOZsIJklwMqJa01MR2B2gal7GUj02UBSMpLNkloFQkBok33pijuM2IvdfQHZD5LhAN3Ow4VDaZaOZ8jFkZghyTKW31ek9k0Ww5z8SnrnluPk12DCA0tG+kCaZlZk/W544Viu9dineUg5i0ZkHpfPxpj71G5f/1gp/eHkYNJ6zTWukoNJtVpbJaoXIkmGYlgOJr4x5pMrP5pd/eH0qo/n/wEixicM+bJx3gAAAABJRU5ErkJggg==" alt=""><b>LiveDock Handbuch</b>
+<div class="theme" role="group" aria-label="Darstellung"><button data-v="auto" aria-pressed="true">Auto</button><button data-v="light" aria-pressed="false">Hell</button><button data-v="dark" aria-pressed="false">Dunkel</button></div></div>
+<nav><a href="#ueberblick" title="Überblick"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/></svg><span>Überblick</span></a><a href="#start" title="Starten"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-14 9z"/></svg><span>Starten</span></a><a href="#bedienung" title="Bedienung"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l5 15 2-6 6-2z"/></svg><span>Bedienung</span></a><a href="#gruppen" title="Gruppierung"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg><span>Gruppierung</span></a><a href="#anheften" title="Anheften"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l-1 6 3 3H7l3-3z"/><path d="M12 12v9"/></svg><span>Anheften</span></a><a href="#kanten" title="Position"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 16h16"/></svg><span>Position</span></a><a href="#vollbild" title="Vollbild"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Vollbild</span></a><a href="#blinken" title="Blinken"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Blinken</span></a><a href="#kompakt" title="Kompaktmodus"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="18" rx="1"/><rect x="11" y="4" width="10" height="6" rx="1"/></svg><span>Kompaktmodus</span></a><a href="#filter" title="Filtern"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Filtern</span></a><a href="#sortieren" title="Reihenfolge"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16M4 8l4-4 4 4"/><path d="M16 20V4m-4 12 4 4 4-4"/></svg><span>Reihenfolge</span></a><a href="#darstellung" title="Hell und Dunkel"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>Hell und Dunkel</span></a><a href="#autostart" title="Autostart"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/></svg><span>Autostart</span></a><a href="#tray" title="Tray-Menü"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="15" width="20" height="6" rx="1"/><circle cx="18" cy="18" r="1"/><path d="M7 15V8l5-5 5 5v7"/></svg><span>Tray-Menü</span></a><a href="#fenster" title="Einstellungsfenster"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h8M8 16h5"/></svg><span>Fenster</span></a><a href="#speicher" title="Speicherort"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Speicherort</span></a><a href="#ini" title="Einstellungen"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg><span>Einstellungen</span></a><a href="#fehler" title="Fehlersuche"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span>Fehlersuche</span></a><a href="#kompilieren" title="Kompilieren"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span>Kompilieren</span></a><a href="#ueber" title="Über"><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Über</span></a></nav></header>
+<main><h1>LiveDock</h1><p>Dock mit Live-Vorschau geöffneter Fenster</p>
+<section id="ueberblick"><h2><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/></svg> Überblick</h2>
+<p><b>LiveDock</b> ist eine Leiste am Bildschirmrand, die alle geöffneten Fenster als kleine Live-Bilder zeigt. Sie klappt auf, wenn die Maus an den Rand kommt, und klappt wieder ein, wenn sie weg ist. Ein Klick holt das Fenster nach vorn.</p>
+<svg class="sk" viewBox="0 0 320 150" role="img" aria-label="Eingeklappte Leiste: schmaler blauer Strich am Rand"><rect x="1" y="1" width="318" height="148" rx="8" class="skbg"/><rect x="1" y="45" width="9" height="60" rx="3" class="skacc"/><text x="30" y="80" class="skt">Eingeklappt: blauer Strich am Rand</text></svg>
+<ul>
+<li>Live-Vorschau jedes Fensters, nach Programm gruppiert</li>
+<li>Große Vorschau beim Verweilen auf einer Kachel</li>
+<li>Fest angeheftet mit reserviertem Platz oder frei einklappend</li>
+<li>Orange Markierung, wenn ein Fenster Aufmerksamkeit verlangt</li>
+<li>Reihenfolge der Programme per Ziehen festlegen, sie bleibt gespeichert</li>
+<li>Filtern per Tastatur mit einem Tastenkürzel</li>
+<li>Hell, Dunkel oder automatisch passend zu Windows</li>
+<li>Läuft pro Monitor mit der richtigen Skalierung, auch bei gemischten Monitoren</li>
+<li>Braucht nie Administratorrechte</li>
+</ul><p class="up"><a href="#top">Nach oben</a></p></section>
+<section id="start"><h2><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-14 9z"/></svg> Starten</h2>
+<p>Es gibt zwei Wege.</p>
+<h3>Als Skript</h3>
+<p>AutoHotkey <b>v2, 64 Bit</b> installieren, dann <code>LiveDock.ahk</code> doppelt anklicken. Ältere Versionen (1.x) und 32 Bit funktionieren nicht und werden mit einer Meldung abgewiesen.</p>
+<h3>Als fertige EXE</h3>
+<p>Die kompilierte <code>LiveDock.exe</code> braucht keine Installation. Wie sie entsteht, steht unter <a href="#kompilieren">Kompilieren</a>.</p>
+<h3>Erster Start</h3>
+<p>Beim allerersten Start öffnet sich von selbst das <a href="#fenster">Einstellungsfenster</a>. Die Leiste läuft dabei schon angeheftet mit und zeigt jede Änderung sofort. Mit <b>Übernehmen</b> bleibt alles so. Schließt du das Fenster ohne Übernehmen, gelten die Standardwerte und werden im Programmordner gespeichert. Wo Einstellungen und Protokoll liegen, steht unter <a href="#speicher">Speicherort</a>.</p><p class="up"><a href="#top">Nach oben</a></p></section>
+<section id="bedienung"><h2><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l5 15 2-6 6-2z"/></svg> Bedienung</h2>
+<svg class="sk" viewBox="0 0 320 210" role="img" aria-label="Aufgeklappte Leiste mit drei Kacheln"><rect x="1" y="1" width="318" height="208" rx="8" class="skbg"/><rect x="1" y="1" width="120" height="208" rx="8" class="skdock"/><text x="10" y="20" class="skt s b">Gruppe  3</text><rect x="10" y="28" width="100" height="52" rx="6" class="skcard"/><rect x="16" y="46" width="88" height="28" rx="4" class="skarea"/><text x="16" y="41" class="skt s">Browser</text><rect x="92" y="39" width="10" height="2" class="skbtn"/><rect x="10" y="86" width="100" height="52" rx="6" class="skcard skact"/><rect x="16" y="104" width="88" height="28" rx="4" class="skarea"/><text x="16" y="99" class="skt s">Editor</text><rect x="92" y="97" width="10" height="2" class="skbtn"/><rect x="10" y="144" width="100" height="52" rx="6" class="skcard"/><rect x="16" y="162" width="88" height="28" rx="4" class="skarea"/><text x="16" y="157" class="skt s">Mail</text><rect x="92" y="155" width="10" height="2" class="skbtn"/><rect x="118" y="70" width="170" height="110" rx="6" class="skcard skact"/><rect x="126" y="80" width="154" height="84" rx="4" class="skarea"/><text x="130" y="176" class="skt s">Große Vorschau neben der Leiste</text></svg>
+<table>
+<tr><th>Aktion</th><th>Wirkung</th></tr>
+<tr><td>Maus an den Bildschirmrand (blauer Strich)</td><td>Leiste klappt auf</td></tr>
+<tr><td>Maus von der Leiste weg</td><td>Leiste klappt nach ca. 450 ms ein (nicht im angehefteten Zustand)</td></tr>
+<tr><td>Maus auf einer Kachel verweilen</td><td>Nach ca. 250 ms erscheint die große Vorschau</td></tr>
+<tr><td>Linksklick auf eine Kachel</td><td>Das Fenster kommt nach vorn, auch ein minimiertes</td></tr>
+<tr><td>Zweiter Linksklick auf die Kachel des Fensters, das vorn liegt</td><td>Das Fenster wird hinter alle anderen gelegt, bleibt geöffnet, der Fokus geht an das nächste Fenster</td></tr>
+<tr><td>Strich "-" oben rechts auf der Kachel</td><td>Minimiert das Fenster. Der Strich erscheint beim Darüberfahren. Bei einem schon minimierten Fenster steht an gleicher Stelle immer ein blaues Quadrat, ein Klick darauf holt das Fenster zurück</td></tr>
+<tr><td>Mittelklick auf eine Kachel</td><td>Schließt das Fenster</td></tr>
+<tr><td>Strg+Klick auf eine Kachel</td><td>Schließt das Fenster (für Touchpads ohne Mitteltaste)</td></tr>
+<tr><td>Kachel oder Programmkopf mit gedrückter linker Taste ziehen</td><td>Ändert die Reihenfolge, siehe <a href="#sortieren">Reihenfolge</a></td></tr>
+<tr><td>Mausrad auf der Leiste</td><td>Scrollt, wenn mehr Fenster offen sind, als Platz haben</td></tr>
+<tr><td>Rechtsklick auf eine Kachel</td><td>Menü: in den Vordergrund, minimieren, schließen, Fenster ausblenden bis es schließt, Fenster dauerhaft ausblenden (gleicher Titel), Programm dauerhaft ausblenden. Dazu drei Schalter mit Haken: <b>Blinken bei Meldungen (alle Programme)</b>, <b>Blinken stummschalten</b> für dieses Programm und <b>Kompaktmodus (nur Symbole)</b>, siehe <a href="#blinken">Blinken</a> und <a href="#kompakt">Kompaktmodus</a></td></tr>
+<tr><td>Strg+Alt+A</td><td>Leiste ein- oder ausklappen und Fenster filtern, siehe <a href="#filter">Filtern</a></td></tr>
+</table>
+<p class="note">Der zweite Klick gilt nur für das Fenster, das gerade vorn liegt. Zwei schnelle Klicks hintereinander holen das Fenster also nach vorn und legen es sofort wieder zurück.</p><p class="up"><a href="#top">Nach oben</a></p></section>
+<section id="gruppen"><h2><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg> Gruppierung</h2>
+<p>Fenster desselben Programms stehen unter einer Kopfzeile mit Programmsymbol, Name und Anzahl. Ein Klick auf die Kopfzeile holt das erste Fenster der Gruppe nach vorn. Im Tray-Menü lässt sich die Gruppierung unter <b>Nach Anwendungen gruppieren</b> ein- und ausschalten.</p><p class="up"><a href="#top">Nach oben</a></p></section>
+<section id="anheften"><h2><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l-1 6 3 3H7l3-3z"/><path d="M12 12v9"/></svg> Anheften</h2>
+<p>Mit <b>Angeheftet (Platz reservieren)</b> bleibt die Leiste dauerhaft offen. Windows reserviert ihr den Platz, maximierte Fenster überdecken sie nicht. Ohne Anheften klappt die Leiste ein und gibt den Rand frei.</p>
+<p>Die Leiste sitzt links, rechts, oben oder unten (Tray, <b>Position</b>) und auf dem Monitor deiner Wahl (Tray, <b>Monitor</b>).</p><p class="up"><a href="#top">Nach oben</a></p></section>
+<section id="kanten"><h2><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 16h16"/></svg> Position: Links, Rechts, Oben, Unten</h2>
+<p>Die Leiste kann an jede der vier Bildschirmkanten. Links und Rechts ergeben eine senkrechte Leiste, Oben und Unten eine waagerechte Reihe. Umschalten geht im Tray-Menü (<b>Position</b>), im Einstellungsfenster (Reiter Leiste) oder in der ini (<code>edge</code>).</p>
+<ul>
+<li>Die große Vorschau öffnet immer zur Bildschirmmitte hin: rechts neben einer linken Leiste, links neben einer rechten, unter einer oberen und über einer unteren.</li>
+<li>Unten sitzt die Leiste direkt über der Windows-Taskleiste, wenn sie angeheftet ist. Ohne Anheften liegt sie am unteren Rand des Arbeitsbereichs, also ebenfalls über der Taskleiste.</li>
+<li>Die Breite aus den Einstellungen gilt bei Oben und Unten als Höhe der Leiste. Im Kompaktmodus ist die Leiste an jeder Kante gleich dünn.</li>
+<li>Der Einklapp-Streifen (zum Aufklappen mit der Maus) sitzt mittig an der gewählten Kante.</li>
+</ul>
+<p class="note">Die Windows-Taskleiste und LiveDock teilen sich den Bildschirmrand. Die Reihenfolge bestimmt Windows, bei einer angehefteten Leiste unten in der Regel direkt über der Taskleiste. Bei automatisch ausgeblendeter Taskleiste oder einer Taskleiste auf einem anderen Monitor kann es anders aussehen. Sieht es bei dir falsch aus, schreib es bitte auf, dann wird es angepasst.</p><p class="up"><a href="#top">Nach oben</a></p></section>
+<section id="vollbild"><h2><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg> Vollbild</h2>
+<p>Mit <b>Bei Vollbild ausblenden</b> verschwindet die Leiste, sobald ein Fenster den ganzen Monitor füllt, zum Beispiel Video, Präsentation, Spiel oder ein Browser im F11-Vollbild. Auch im angehefteten Zustand wird dann der reservierte Platz freigegeben. Endet das Vollbild, kommt die Leiste zurück.</p>
+<p>Ein normal <b>maximiertes</b> Fenster mit Titelleiste zählt nicht als Vollbild. Dort bleibt die angeheftete Leiste stehen.</p>
+<p class="note">Erkannt wird das Vollbild auf zwei Wegen: über die Meldung von Windows und über einen Vergleich der Fenstergröße mit dem Monitor. Der Grund steht im Protokoll.</p><p class="up"><a href="#top">Nach oben</a></p></section>
+<section id="blinken"><h2><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg> Blinken</h2>
+<svg class="sk" viewBox="0 0 320 210" role="img" aria-label="Aufgeklappte Leiste mit drei Kacheln"><rect x="1" y="1" width="318" height="208" rx="8" class="skbg"/><rect x="1" y="1" width="120" height="208" rx="8" class="skdock"/><text x="10" y="20" class="skt s b">Gruppe  3</text><rect x="10" y="28" width="100" height="52" rx="6" class="skcard"/><rect x="16" y="46" width="88" height="28" rx="4" class="skarea"/><text x="16" y="41" class="skt s">Browser</text><rect x="92" y="39" width="10" height="2" class="skbtn"/><rect x="10" y="86" width="100" height="52" rx="6" class="skcard skact"/><rect x="16" y="104" width="88" height="28" rx="4" class="skarea"/><text x="16" y="99" class="skt s">Editor</text><rect x="92" y="97" width="10" height="2" class="skbtn"/><rect x="10" y="144" width="100" height="52" rx="6" class="skcard skattn"/><rect x="16" y="162" width="88" height="28" rx="4" class="skarea"/><text x="16" y="157" class="skt s">Mail</text><rect x="92" y="155" width="10" height="2" class="skbtn"/></svg>
+<p>Verlangt ein Fenster Aufmerksamkeit, etwa ein Chat mit neuer Nachricht oder ein Programm mit einer Rückfrage, markiert die Leiste seine Kachel orange. In den ersten 6 Sekunden wechselt die Kachel im Takt, danach bleibt sie orange, bis du das Fenster bedienst. Ist die Leiste eingeklappt, wird der blaue Strich am Rand orange. Die Leiste klappt dabei nicht von selbst auf.</p>
+<p>Es zählt beides: Ein Fenster, das in der Windows-Taskleiste blinken würde, und ein neues Meldungsfenster mit Titelleiste, das zu einem Programm im Hintergrund gehört (Fehlermeldung, Rückfrage). Das Meldungsfenster färbt die Kachel des Programms.</p>
+<p class="note">Fenster, die gerade im Vordergrund sind, blinken nicht. Ob ein Programm überhaupt um Aufmerksamkeit bittet, entscheidet das Programm selbst.</p>
+<h3>Blinken ausschalten und Programme stummschalten</h3>
+<p>Das Blinken lässt sich auf zwei Arten dämpfen. Beides geht per Rechtsklick auf eine Kachel, im Tray-Menü und im Einstellungsfenster.</p>
+<ul>
+<li><b>Blinken bei Meldungen (alle Programme)</b>: Haken weg, und keine Kachel zeigt mehr einen Ruf, weder Blinken noch dauerhaftes Orange.</li>
+<li><b>Blinken stummschalten</b> (Rechtsklick auf die Kachel oder den Programmkopf): Nur dieses Programm ruft nicht mehr, alle anderen weiter. Die Stummschaltung gilt für das ganze Programm, nicht für ein einzelnes Fenster, und bleibt gespeichert. Aufheben: dieselbe Zeile noch einmal anklicken, im Tray-Menü unter <b>Stummgeschaltete Programme (Blinken)</b> oder im Einstellungsfenster, Reiter Daten.</li>
+</ul><p class="up"><a href="#top">Nach oben</a></p></section>
+<section id="kompakt"><h2><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="18" rx="1"/><rect x="11" y="4" width="10" height="6" rx="1"/></svg> Kompaktmodus</h2>
+<svg class="sk" viewBox="0 0 320 150" role="img" aria-label="Kompakte Leiste mit Symbolen und Vorschau beim Darüberfahren"><rect x="1" y="1" width="318" height="148" rx="8" class="skbg"/><rect x="1" y="1" width="48" height="148" rx="8" class="skdock"/><rect x="8" y="12" width="32" height="32" rx="6" class="skcard"/><rect x="16" y="20" width="16" height="16" rx="3" class="skarea"/><rect x="8" y="52" width="32" height="32" rx="6" class="skcard skact"/><rect x="16" y="60" width="16" height="16" rx="3" class="skarea"/><rect x="8" y="92" width="32" height="32" rx="6" class="skcard"/><rect x="16" y="100" width="16" height="16" rx="3" class="skarea"/><rect x="60" y="40" width="158" height="100" rx="6" class="skcard skact"/><rect x="68" y="62" width="142" height="70" rx="4" class="skarea"/><text x="70" y="55" class="skt s b">Editor</text><text x="226" y="90" class="skt s">Vorschau beim</text><text x="226" y="106" class="skt s">Darüberfahren</text></svg>
+<p>Im Kompaktmodus zeigt die Leiste nur das Symbol jedes Programms in einer schmalen Spalte (bei Position Oben oder Unten in einer schmalen Reihe). Fährst du mit der Maus auf ein Symbol, erscheint die große Vorschau mit Titel, genau wie sonst bei der normalen Leiste. Die Leiste braucht so kaum Platz am Rand (68 DIP dick, bei 170 Prozent Skalierung entsprechend mehr).</p>
+<ul>
+<li>Ein- und ausschalten: Rechtsklick auf eine Kachel, Tray-Menü oder Einstellungsfenster (Reiter Aussehen).</li>
+<li>Die Breite aus dem Einstellungsfenster gilt im Kompaktmodus nicht. Der Regler ist dann gesperrt.</li>
+<li>Klick, Mittelklick, Strg+Klick, Rechtsklick und Ziehen zum Sortieren funktionieren wie sonst. Der Minimieren-Knopf und die Programmköpfe entfallen. Zwischen den Gruppen bleibt etwas mehr Abstand. Ein minimiertes Fenster trägt einen kleinen blauen Strich unten im Symbol.</li>
+<li>Der Ruf (Blinken) zeigt sich wie sonst: orange Kachel und Rand.</li>
+<li>Filtern per Tastenkürzel funktioniert auch hier. Das Eingabefeld ist in der schmalen Spalte aber klein, bei Position Oben oder Unten ist es bequemer.</li>
+</ul><p class="up"><a href="#top">Nach oben</a></p></section>
+<section id="filter"><h2><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg> Filtern</h2>
+<svg class="sk" viewBox="0 0 320 210" role="img" aria-label="Aufgeklappte Leiste mit drei Kacheln"><rect x="1" y="1" width="318" height="208" rx="8" class="skbg"/><rect x="1" y="1" width="120" height="208" rx="8" class="skdock"/><text x="10" y="20" class="skt s b">Gruppe  3</text><rect x="10" y="26" width="100" height="22" rx="6" class="skarea skact"/><text x="16" y="41" class="skt s b">ed|</text><rect x="10" y="56" width="100" height="52" rx="6" class="skcard skact"/><rect x="16" y="74" width="88" height="28" rx="4" class="skarea"/><text x="16" y="69" class="skt s">Editor</text><text x="16" y="130" class="skt s">Nur Treffer bleiben</text></svg>
+<p>Das Tastenkürzel <b>Strg+Alt+A</b> klappt die Leiste auf und nimmt Tastatureingaben an, ohne dass sie den Fokus stiehlt. Tippe 1 bis 3 Buchstaben: Es bleiben nur Fenster, deren Titel oder Programmname die Buchstaben enthält (Groß- und Kleinschreibung egal).</p>
+<table>
+<tr><th>Taste</th><th>Wirkung</th></tr>
+<tr><td>Buchstaben</td><td>Filter eingeben, Rücktaste löscht</td></tr>
+<tr><td>Enter</td><td>Holt das erste gefundene Fenster nach vorn und klappt die Leiste ein</td></tr>
+<tr><td>Esc</td><td>Beendet das Filtern ohne Auswahl</td></tr>
+<tr><td>Strg+Alt+A nochmal</td><td>Klappt die Leiste wieder ein</td></tr>
+</table>
+<p>Das Filtern endet von selbst nach 12 Sekunden ohne Tastendruck und bei einem Mausklick außerhalb der Leiste. Solange es läuft, gehen die getippten Zeichen nur an LiveDock.</p>
+<p><b>Angeheftet:</b> Das Kürzel versteckt die Leiste samt reserviertem Platz und holt sie beim nächsten Druck samt Filter zurück.</p>
+<p><b>Anderes Kürzel:</b> In <code>LiveDock.ini</code> unter <code>[dock]</code> der Schlüssel <code>hotkey</code>, in der Schreibweise von AutoHotkey: <code>^</code> Strg, <code>!</code> Alt, <code>+</code> Umschalt, <code>#</code> Win. Standard ist <code>^!a</code>. <code>off</code> schaltet das Kürzel ab. Ein ungültiger Wert steht im Protokoll. Die Standardbelegung ist bewusst nicht Strg+Umschalt+S, weil das in vielen Programmen "Speichern unter" ist.</p><p class="up"><a href="#top">Nach oben</a></p></section>
+<section id="sortieren"><h2><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16M4 8l4-4 4 4"/><path d="M16 20V4m-4 12 4 4 4-4"/></svg> Reihenfolge ändern</h2>
+<svg class="sk" viewBox="0 0 320 210" role="img" aria-label="Aufgeklappte Leiste mit drei Kacheln"><rect x="1" y="1" width="318" height="208" rx="8" class="skbg"/><rect x="1" y="1" width="120" height="208" rx="8" class="skdock"/><text x="10" y="20" class="skt s b">Gruppe  3</text><rect x="10" y="26" width="100" height="3" rx="1" class="skacc"/><rect x="10" y="34" width="100" height="52" rx="6" class="skcard skact"/><rect x="16" y="52" width="88" height="28" rx="4" class="skarea"/><text x="16" y="47" class="skt s">Mail (gezogen)</text><rect x="10" y="92" width="100" height="52" rx="6" class="skcard"/><rect x="16" y="110" width="88" height="28" rx="4" class="skarea"/><text x="16" y="105" class="skt s">Browser</text><text x="16" y="170" class="skt s">Blaue Linie = hier landet es</text></svg>
+<p>Halte die linke Maustaste auf einer Kachel oder einem Programmkopf und ziehe. Eine blaue Linie zeigt, wo der Eintrag landet, beim Loslassen springt er dorthin. Die gezogene Kachel ist währenddessen abgehoben und zeigt nur das Symbol. Eine kurze Mausbewegung unter etwa 8 Punkten gilt weiter als normaler Klick.</p>
+<table>
+<tr><th>Was du ziehst</th><th>Was passiert</th></tr>
+<tr><td>Programmkopf (Gruppierung an)</td><td>Das ganze Programm wandert vor oder hinter ein anderes. Die Reihenfolge der Programme wird in <code>LiveDock.ini</code> gespeichert und beim nächsten Start wieder benutzt</td></tr>
+<tr><td>Kachel</td><td>Das Fenster wandert innerhalb seines Programms. Das gilt, bis das Fenster geschlossen wird. Ohne Gruppierung lassen sich alle Fenster frei verschieben</td></tr>
+</table>
+<p>Ziehst du über die Grenze des Programms hinaus, landet die Kachel am Anfang oder Ende ihres eigenen Programms. Loslassen außerhalb der Leiste bricht ab. Beim Ziehen klappt die Leiste nicht von selbst zu, und am oberen und unteren Rand scrollt sie mit. Beim Filtern ist Ziehen abgeschaltet.</p>
+<p>Programme, die gerade nicht laufen, behalten ihren gespeicherten Platz. Ein neues Programm ohne gespeicherten Platz kommt ans Ende. Im Tray-Menü löscht <b>Gespeicherte Reihenfolge löschen</b> die Liste, das gilt ab dem nächsten Start.</p>
+<p class="note">Die Vorschaubilder stammen von Windows und lassen sich nicht abdunkeln. Deshalb zeigt die abgehobene Kachel statt des Bildes nur das Symbol.</p><p class="up"><a href="#top">Nach oben</a></p></section>
+<section id="darstellung"><h2><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg> Hell und Dunkel</h2>
+<p>Tray, <b>Darstellung</b>:</p>
+<ul>
+<li><b>Automatisch (wie Windows)</b>: folgt der Windows-Einstellung und wechselt mit ihr, auch im laufenden Betrieb</li>
+<li><b>Hell</b>: immer helle Leiste</li>
+<li><b>Dunkel</b>: immer dunkle Leiste</li>
+</ul>
+<p>Dieses Handbuch hat oben rechts denselben Schalter (Auto, Hell, Dunkel). Die Wahl merkt sich der Browser.</p><p class="up"><a href="#top">Nach oben</a></p></section>
+<section id="autostart"><h2><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/></svg> Autostart</h2>
+<p>Tray, <b>Mit Windows starten</b> legt eine Verknüpfung im Autostart-Ordner deines Kontos an (<code>shell:startup</code>). Nochmal anklicken entfernt sie wieder. Das braucht keine Administratorrechte und gilt nur für dein Konto.</p>
+<p>Verschiebst du das Programm, aktualisiert es die Verknüpfung beim nächsten Start selbst, solange der Haken gesetzt ist.</p><p class="up"><a href="#top">Nach oben</a></p></section>
+<section id="tray"><h2><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="15" width="20" height="6" rx="1"/><circle cx="18" cy="18" r="1"/><path d="M7 15V8l5-5 5 5v7"/></svg> Tray-Menü</h2>
+<svg class="sk" viewBox="0 0 320 410" role="img" aria-label="Tray-Menü"><rect x="1" y="1" width="318" height="408" rx="8" class="skbg"/><text x="14" y="22" class="skt s b">LiveDock 2.xx</text><text x="14" y="40" class="skt s">Einstellungen ...</text><text x="14" y="58" class="skt s">Angeheftet (Platz reservieren)</text><text x="14" y="76" class="skt s">Nach Anwendungen gruppieren</text><text x="14" y="94" class="skt s">Bei Vollbild ausblenden</text><text x="14" y="112" class="skt s">Mit Windows starten</text><text x="14" y="130" class="skt s">Blinken bei Meldungen (alle Programme)</text><text x="14" y="148" class="skt s">Kompaktmodus (nur Symbole)</text><text x="14" y="166" class="skt s">Position</text><text x="14" y="184" class="skt s">Breite</text><text x="14" y="202" class="skt s">Vorschaugröße</text><text x="14" y="220" class="skt s">Monitor</text><text x="14" y="238" class="skt s">Darstellung</text><text x="14" y="256" class="skt s">Ausgeblendete Programme</text><text x="14" y="274" class="skt s">Stummgeschaltete Programme (Blinken)</text><text x="14" y="292" class="skt s">Gespeicherte Reihenfolge löschen</text><text x="14" y="310" class="skt s">Datenordner öffnen</text><text x="14" y="328" class="skt s">Speicherort ändern ...</text><text x="14" y="346" class="skt s">Handbuch öffnen</text><text x="14" y="364" class="skt s">Neu laden</text><text x="14" y="382" class="skt s">Beenden</text></svg>
+<p>Klick mit der linken oder rechten Maustaste auf das Symbol im Infobereich der Taskleiste. Die Einträge im Überblick:</p>
+<table>
+<tr><th>Eintrag</th><th>Wirkung</th></tr>
+<tr><td>Einstellungen ...</td><td>Öffnet das <a href="#fenster">Einstellungsfenster</a></td></tr>
+<tr><td>Ein-/Ausklappen und Filtern: Strg+Alt+A</td><td>Nur eine Anzeige des aktuellen Tastenkürzels</td></tr>
+<tr><td>Angeheftet (Platz reservieren)</td><td>Leiste bleibt offen und reserviert Platz</td></tr>
+<tr><td>Nach Anwendungen gruppieren</td><td>Gruppierung ein oder aus</td></tr>
+<tr><td>Bei Vollbild ausblenden</td><td>Siehe Vollbild</td></tr>
+<tr><td>Mit Windows starten</td><td>Autostart-Verknüpfung anlegen oder entfernen</td></tr>
+<tr><td>Blinken bei Meldungen (alle Programme)</td><td>Haken weg: keine Kachel ruft mehr, siehe <a href="#blinken">Blinken</a></td></tr>
+<tr><td>Kompaktmodus (nur Symbole)</td><td>Schmale Leiste nur mit Symbolen, siehe <a href="#kompakt">Kompaktmodus</a></td></tr>
+<tr><td>Position</td><td>Links, Rechts, Oben oder Unten</td></tr>
+<tr><td>Breite</td><td>Schmaler (-30), Breiter (+30) oder Standard (220), Grenzen 80 bis 520. Bei Position Oben oder Unten bestimmt die Breite auch die Höhe der Leiste</td></tr>
+<tr><td>Vorschaugröße</td><td>Normal (320x220) oder Groß (480x330)</td></tr>
+<tr><td>Monitor</td><td>Hauptmonitor oder ein bestimmter Monitor</td></tr>
+<tr><td>Darstellung</td><td>Automatisch, Hell, Dunkel</td></tr>
+<tr><td>Ausgeblendete Programme</td><td>Liste der dauerhaft ausgeblendeten Programme und Fenster (Fenster stehen als "Fenster n: ..."), einzeln oder alle wieder einblenden</td></tr>
+<tr><td>Stummgeschaltete Programme (Blinken)</td><td>Liste der Programme, die nie blinken. Ein Klick auf ein Programm hebt die Stummschaltung auf, oder alle auf einmal</td></tr>
+<tr><td>Gespeicherte Reihenfolge löschen</td><td>Vergisst die per Ziehen festgelegte Reihenfolge der Programme, gilt ab dem nächsten Start</td></tr>
+<tr><td>Datenordner öffnen</td><td>Öffnet den Ordner mit Ini und Protokoll</td></tr>
+<tr><td>Speicherort ändern ...</td><td>Öffnet die Einstellungen beim Reiter Daten, dort wählst du den Speicherort</td></tr>
+<tr><td>Handbuch öffnen</td><td>Dieses Handbuch</td></tr>
+<tr><td>Neu laden</td><td>Startet das Programm neu</td></tr>
+<tr><td>Beenden</td><td>Schließt das Programm und gibt reservierten Platz frei</td></tr>
+</table><p class="up"><a href="#top">Nach oben</a></p></section>
+<section id="fenster"><h2><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h8M8 16h5"/></svg> Einstellungsfenster</h2>
+<p>Tray, <b>Einstellungen ...</b> öffnet ein eigenes Fenster mit fünf Reitern. Die Leiste läuft währenddessen angeheftet mit und zeigt jede Änderung sofort als Vorschau. Gespeichert wird erst mit <b>Übernehmen</b>. <b>Abbrechen</b>, die Esc-Taste und das Schließen des Fensters stellen den alten Stand wieder her. Beim ersten Start öffnet sich das Fenster von selbst. Schließt du es dort ohne Übernehmen, gelten die Standardwerte und werden im Programmordner gespeichert.</p>
+<table>
+<tr><th>Reiter</th><th>Inhalt</th></tr>
+<tr><td>Leiste</td><td>Position (Links, Rechts, Oben, Unten), Breite (Schieber, 80 bis 520), Monitor, Angeheftet</td></tr>
+<tr><td>Verhalten</td><td>Gruppieren, Bei Vollbild ausblenden, Blinken bei Meldungen, Mit Windows starten, Tastenkürzel (Haken für Strg, Alt, Umschalt, Win und eine Taste, oder kein Kürzel)</td></tr>
+<tr><td>Aussehen</td><td>Darstellung (Automatisch, Hell, Dunkel), Größe der Vorschau, Kompaktmodus</td></tr>
+<tr><td>Daten</td><td>Speicherort (Programmordner oder Benutzerordner), ausgeblendete Programme wieder einblenden, stummgeschaltete Programme wieder aktivieren, gespeicherte Reihenfolge löschen, Datenordner öffnen</td></tr>
+<tr><td>Info</td><td>Version, Entwickler, Ort der Dateien, Handbuch</td></tr>
+</table>
+<p>Das Tastenkürzel braucht mindestens eine der Tasten Strg, Alt, Umschalt oder Win. Nur F-Tasten dürfen allein stehen. Kürzel, Autostart und Speicherort wirken erst mit Übernehmen. Ein Wechsel des Speicherorts startet das Programm neu. Das Fenster erscheint auf dem Hauptmonitor.</p><p class="up"><a href="#top">Nach oben</a></p></section>
+<section id="speicher"><h2><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Speicherort</h2>
+<p>Beim ersten Start legt das Programm ein Standardprofil im Programmordner an (im Benutzerordner, wenn im Programmordner nicht geschrieben werden darf). Im <a href="#fenster">Einstellungsfenster</a> unter Daten kannst du den Ort jederzeit ändern. Zur Wahl stehen:</p>
+<ul>
+<li><b>Benutzerordner</b>: <code>%AppData%\LiveDock</code>. Gilt für dein Windows-Konto.</li>
+<li><b>Programmordner</b>: <code>lib\Daten\&lt;Kennung&gt;</code> im Programmordner. Ein Profil aus einer älteren Version (Ordner <code>Daten</code> neben dem Programm) wird beim ersten Start einmal kopiert, das alte bleibt stehen. Ein eigenes Profil je Rechner und Benutzer. Geht nur, wenn dort ohne Administratorrechte geschrieben werden darf, sonst ist die Auswahl gesperrt.</li>
+</ul>
+<h3>Wie der Rechner erkannt wird</h3>
+<p>Aus der Maschinenkennung von Windows (<code>MachineGuid</code>, ohne Administratorrechte lesbar) und dem Benutzernamen wird ein Hashwert gebildet. Nur dieser Hashwert wird als Ordnername verwendet.</p>
+<h3>Was bei Rechner- oder Kontowechsel passiert</h3>
+<p>Findet das Programm im Programmordner kein Profil für diese Kombination, gilt es als neuer Nutzer: Das Einstellungsfenster erscheint wieder und die Einstellungen beginnen mit Standardwerten. Hat ein anderes Konto schon mit dem Programm gearbeitet, gelten dessen eigene gespeicherte Einstellungen. Fremde Profile werden dabei nie gelöscht.</p>
+<p>Mit Tray, <b>Speicherort ändern ...</b> (oder im Einstellungsfenster, Reiter Daten) verschiebst du Ini und Protokoll später. Der alte Ort wird erst gelöscht, wenn die Kopie nachweislich da ist.</p><p class="up"><a href="#top">Nach oben</a></p></section>
+<section id="ini"><h2><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg> Einstellungen</h2>
+<p>Alles Wichtige stellst du im Einstellungsfenster oder im Tray-Menü ein. Die Datei <code>LiveDock.ini</code> ist Klartext. Ungültige Werte fallen auf den Standard zurück, nie auf einen Absturz.</p>
+<table>
+<tr><th>Schlüssel [dock]</th><th>Werte</th><th>Standard</th></tr>
+<tr><td>width</td><td>80 bis 520 (in DIP, wird je Monitor umgerechnet)</td><td>220</td></tr>
+<tr><td>edge</td><td>left, right, top, bottom</td><td>left</td></tr>
+<tr><td>pinned</td><td>0, 1</td><td>0</td></tr>
+<tr><td>monitor</td><td>0 = Hauptmonitor, sonst Monitornummer</td><td>0</td></tr>
+<tr><td>preview</td><td>normal, large</td><td>normal</td></tr>
+<tr><td>group</td><td>0, 1</td><td>1</td></tr>
+<tr><td>hideFullscreen</td><td>0, 1</td><td>1</td></tr>
+<tr><td>theme</td><td>auto, light, dark</td><td>auto</td></tr>
+<tr><td>blink</td><td>0, 1 (0 = keine Kachel blinkt)</td><td>1</td></tr>
+<tr><td>compact</td><td>0, 1 (1 = Kompaktmodus)</td><td>0</td></tr>
+<tr><td>hotkey</td><td>Tastenkürzel in AutoHotkey-Schreibweise, off = aus</td><td>^!a</td></tr>
+</table>
+<p>Der Abschnitt <code>[hidden]</code> enthält die dauerhaft ausgeblendeten Programme (count, a1 bis aN). Der Abschnitt <code>[muted]</code> enthält die stummgeschalteten Programme in gleicher Form (höchstens 500). Der Abschnitt <code>[order]</code> enthält die Reihenfolge der Programme, wie du sie per Ziehen festgelegt hast (count, a1 bis aN, höchstens 200). Der Abschnitt <code>[hiddenwin]</code> enthält einzelne dauerhaft ausgeblendete Fenster als Regel "Programm :: Titel" (count, a1 bis aN, höchstens 200). Sonderzeichen im Titel stehen darin als %XX, damit die Ini reiner ASCII-Text bleibt. Ändert ein Fenster seinen Titel, gilt die Regel für dieses Fenster nicht mehr.</p><p class="up"><a href="#top">Nach oben</a></p></section>
+<section id="fehler"><h2><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg> Fehlersuche</h2>
+<p>Das Protokoll <code>LiveDock.log</code> liegt im Datenordner (Tray, <b>Datenordner öffnen</b>). Es zeigt Start, Skalierung, Speicherort, erkannte Vollbilder und jeden Fehler mit Grund. Ab 256 KB wird es rotiert.</p>
+<table>
+<tr><th>Beobachtung</th><th>Mögliche Ursache</th></tr>
+<tr><td>Kachel zeigt nur das Programmsymbol</td><td>Fenster ist minimiert, oder es läuft mit höheren Rechten als LiveDock</td></tr>
+<tr><td>Leiste verschwindet unerwartet</td><td>Vollbild erkannt, Grund steht im Protokoll. Notfalls <b>Bei Vollbild ausblenden</b> ausschalten</td></tr>
+<tr><td>Einstellungsfenster öffnet sich nicht beim ersten Start</td><td>Es gibt schon ein Profil im Programm- oder Benutzerordner. Das Fenster öffnest du über Tray, <b>Einstellungen ...</b></td></tr>
+<tr><td>Tastenkürzel reagiert nicht</td><td>Ein anderes Programm hat es belegt, oder der Wert in der Ini ist ungültig. Das Protokoll nennt den Grund. Anderes Kürzel in der Ini setzen</td></tr>
+<tr><td>Kachel blinkt nie</td><td>Blinken ist ausgeschaltet oder das Programm ist stummgeschaltet (Rechtsklick auf die Kachel zeigt die Haken). Sonst bittet das Programm nicht um Aufmerksamkeit. Meldungsfenster ohne Titelleiste und Menüs zählen nicht</td></tr>
+<tr><td>Leiste ist plötzlich ganz schmal und zeigt nur Symbole</td><td>Der Kompaktmodus ist an. Ausschalten per Rechtsklick auf eine Kachel, im Tray-Menü oder im Einstellungsfenster</td></tr>
+<tr><td>Ziehen ändert nichts</td><td>Die Maustaste wurde unter etwa 8 Punkten bewegt (zählt als Klick), oder beim Filtern ist Ziehen aus. Kacheln bleiben in ihrem Programm, ein Ablegen an derselben Stelle ändert nichts</td></tr>
+<tr><td>Tastatur reagiert beim Filtern nicht in anderen Programmen</td><td>Das ist gewollt, solange das Filtern läuft. Esc oder das Kürzel beenden es</td></tr>
+<tr><td>Programmordner nicht wählbar</td><td>Dort darf ohne Administratorrechte nicht geschrieben werden</td></tr>
+</table>
+<p>Bei einem Fehler bitte die Protokolldatei mitschicken.</p><p class="up"><a href="#top">Nach oben</a></p></section>
+<section id="kompilieren"><h2><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg> Kompilieren</h2>
+<p>Für Entwickler: Aus dem Skript wird mit <b>Ahk2Exe</b> eine EXE. Die nötigen Angaben stehen schon im Quelltext von <code>LiveDock.ahk</code>:</p>
+<table>
+<tr><th>Direktive</th><th>Inhalt</th></tr>
+<tr><td>SetMainIcon</td><td><code>lib\favicon.ico</code></td></tr>
+<tr><td>SetName, SetProductName</td><td>LiveDock</td></tr>
+<tr><td>SetDescription</td><td>Dock mit Live-Vorschau geöffneter Fenster</td></tr>
+<tr><td>SetVersion</td><td>Version aus <code>class App</code>, als x.xx.0.0</td></tr>
+<tr><td>SetCompanyName</td><td>DFP</td></tr>
+<tr><td>SetCopyright</td><td>&copy; 2026 DFP, github.com/DFlorianP</td></tr>
+<tr><td>SetOrigFilename</td><td>LiveDock.exe</td></tr>
+<tr><td>SetLanguage</td><td>0x0407 (Deutsch)</td></tr>
+</table>
+<p>Name, Version, Entwickler, GitHub und Jahr stehen nur einmal, in <code>class App</code>. Die Ahk2Exe-Zeilen darunter lesen sie von dort. Eine neue Version ändert man also an genau einer Stelle.</p>
+<ol>
+<li>Ahk2Exe starten (liegt im AutoHotkey-Ordner unter Compiler)</li>
+<li>Quelle: <code>LiveDock.ahk</code>, Basisdatei: <b>v2, 64 Bit</b> (<code>AutoHotkey64.exe</code>), das Symbol ist durch die Direktive schon gesetzt</li>
+<li>Auf Convert klicken</li>
+</ol>
+<p class="note">Das Handbuch (<code>lib\Handbuch\LiveDock_Handbuch.html</code>) wird per FileInstall in die EXE eingebettet. Es muss deshalb beim Kompilieren am richtigen Platz neben dem Skript liegen. Neu erzeugen: <code>python3 lib/tools/build_handbuch.py</code>.</p><p class="up"><a href="#top">Nach oben</a></p></section>
+<section id="ueber"><h2><svg class="i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg> Über</h2>
+<p><b>LiveDock</b> <span class='v'>2.xx</span><br>Entwickler: DFP<br>GitHub: <a href="https://github.com/DFlorianP">github.com/DFlorianP</a><br>&copy; 2026 DFP</p>
+<p>Geschrieben in AutoHotkey v2 (64 Bit). Gezeichnet mit GDI, Vorschaubilder über die Windows-Desktopverwaltung (DWM).</p>
+<h3>Grenzen</h3>
+<ul>
+<li>Fenster, die mit Administratorrechten laufen, zeigen nur das Programmsymbol statt eines Live-Bilds</li>
+<li>Die Vollbilderkennung arbeitet über Windows-Meldungen und Fenstergröße. Bei ungewöhnlichen Programmen kann sie danebenliegen, dann hilft das Ausschalten im Tray-Menü</li>
+</ul><p class="up"><a href="#top">Nach oben</a></p></section>
+</main>
+<footer>LiveDock &middot; &copy; 2026 DFP &middot; <a href="https://github.com/DFlorianP">github.com/DFlorianP</a> &middot; Handbuch gilt für alle Versionen 2.xx</footer>
+<script>
+(function(){
+var r=document.documentElement,b=document.querySelectorAll('.theme button');
+function set(v,save){if(v==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',v);
+b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===v?'true':'false')});
+if(save){try{localStorage.setItem('ld-theme',v)}catch(e){}}}
+var s='auto';try{s=localStorage.getItem('ld-theme')||'auto'}catch(e){}
+set(s,false);b.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.v,true)})});
+})();
+</script></body></html>

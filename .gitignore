@@ -1,0 +1,10 @@
+# LiveDock – nicht ins Repository
+lib/Daten/
+lib/tools/
+dev/
+*.zip
+*.exe
+*.log
+*.ini
+Thumbs.db
+Desktop.ini
